@@ -34,3 +34,12 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .trip summary{cursor:pointer;font-weight:600}.trip ul{margin:8px 0;padding-left:20px}
 .trip .del{margin-top:4px}.empty{color:var(--soft)}
 @media(max-width:640px){.row{grid-template-columns:1fr}.stop{grid-template-columns:1fr}.slot{padding-top:0}}
+
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.wx-day{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfe;text-align:center}
+.wx-date{font-size:13px;font-weight:700;color:var(--teal-d)}.wx-temp{font-size:20px;font-weight:700;margin:4px 0}.wx-sum{font-size:14px;color:var(--soft)}
+.quick{margin:0 0 10px}.quick button{margin:0 8px 8px 0;border-radius:999px;font-size:14px}
+.chat-log{max-height:320px;overflow:auto;margin-bottom:10px}
+.bubble{padding:8px 12px;border-radius:10px;margin:0 0 8px;max-width:90%;white-space:pre-wrap}
+.bubble.user{background:var(--teal);color:#fff;margin-left:auto}.bubble.bot{background:#eef2f8;border:1px solid var(--line)}
+.chat-form{display:grid;grid-template-columns:1fr auto;gap:8px}.chat-form input{margin-top:0}

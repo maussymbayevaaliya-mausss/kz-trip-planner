@@ -48,6 +48,12 @@
     </form>
   </section>
 
+  <section class="card" id="weather-card" aria-labelledby="h-weather">
+    <h2 id="h-weather">Weather forecast</h2>
+    <p id="weather-note" class="note">Loading the forecast...</p>
+    <div id="weather-box" class="wx"></div>
+  </section>
+
   <section class="card hidden" id="plan-card" aria-labelledby="h-plan">
     <h2 id="h-plan">2. Review and edit your plan</h2>
     <p id="source-note" class="note"></p>
@@ -59,6 +65,22 @@
     <button type="button" id="save-btn" class="primary" disabled>Save trip</button>
   </section>
 
+  <section class="card" id="chat-card" aria-labelledby="h-chat">
+    <h2 id="h-chat">Ask the travel assistant</h2>
+    <p class="note">Short answers about travel in Kazakhstan. AI can make mistakes, and it does not give prices, opening hours or bookings: check official sources for those.</p>
+    <div class="quick" id="quick">
+      <button type="button" data-q="What should I pack for this trip?">What should I pack?</button>
+      <button type="button" data-q="Is this city good for travelling with kids?">Good for kids?</button>
+      <button type="button" data-q="What local food should I try?">What to eat?</button>
+    </div>
+    <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+    <form id="chat-form" class="chat-form" novalidate>
+      <input type="text" id="chat-input" maxlength="300" placeholder="Ask a question about your trip" aria-label="Your question">
+      <button type="submit" id="chat-btn" class="primary">Send</button>
+    </form>
+    <p id="chat-msg" class="msg" role="alert"></p>
+  </section>
+
   <section class="card" aria-labelledby="h-saved">
     <h2 id="h-saved">3. Saved trips</h2>
     <p class="note">Saved trips are kept in server memory and disappear when the server restarts.</p>
@@ -66,5 +88,6 @@
   </section>
 </main>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='extras.js') }}"></script>
 </body>
 </html>
