@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazakhstan Trip Planner</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Kazakhstan Trip Planner</h1>
+    <p>Choose a city, your interests and a budget level. The AI suggests a day-by-day plan; you review, edit and save it.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" aria-labelledby="h-form">
+    <h2 id="h-form">1. Your trip</h2>
+    <form id="trip-form" novalidate>
+      <div class="row">
+        <label class="field">City
+          <select id="city" name="city">
+            {% for c in cities %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="field">Days
+          <select id="days" name="days">
+            {% for n in range(1, max_days + 1) %}<option value="{{ n }}" {% if n == 2 %}selected{% endif %}>{{ n }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="field">Budget
+          <select id="budget" name="budget">
+            {% for b in budgets %}<option value="{{ b }}" {% if b == 'medium' %}selected{% endif %}>{{ b|capitalize }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <fieldset class="chips">
+        <legend>Interests (optional)</legend>
+        {% for i in interests %}
+        <label class="chip"><input type="checkbox" name="interests" value="{{ i }}"><span>{{ i|capitalize }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <label class="field">Notes for the planner (optional)
+        <textarea id="notes" name="notes" rows="2" maxlength="{{ max_notes }}" placeholder="For example: travelling with kids, prefer easy walking"></textarea>
+      </label>
+      <p id="form-msg" class="msg" role="alert"></p>
+      <button type="submit" id="plan-btn" class="primary">Plan my trip</button>
+    </form>
+  </section>
+
+  <section class="card hidden" id="plan-card" aria-labelledby="h-plan">
+    <h2 id="h-plan">2. Review and edit your plan</h2>
+    <p id="source-note" class="note"></p>
+    <p id="stale-note" class="msg hidden" role="status">You changed the trip details. Click "Plan my trip" to update the plan before saving.</p>
+    <div id="plan"></div>
+    <ul id="tips" class="tips"></ul>
+    <label class="confirm"><input type="checkbox" id="confirm"> I reviewed this plan and I will check opening hours and prices myself.</label>
+    <p id="save-msg" class="msg" role="alert"></p>
+    <button type="button" id="save-btn" class="primary" disabled>Save trip</button>
+  </section>
+
+  <section class="card" aria-labelledby="h-saved">
+    <h2 id="h-saved">3. Saved trips</h2>
+    <p class="note">Saved trips are kept in server memory and disappear when the server restarts.</p>
+    <div id="saved"><p class="empty">No saved trips yet.</p></div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
